@@ -37,6 +37,10 @@ def log():
 
 def check(ok, name, detail=""):
     print(f"::{'notice' if ok else 'error'}::{'PASS' if ok else 'FAIL'} {name} {detail!r}", flush=True)
+    if not ok:
+        print("::error::crash log", repr(adb("logcat", "-b", "crash", "-d")[-3000:]))
+        print("::error::activity log", repr(adb("logcat", "-b", "events", "-d", "-s", "wm_on_resume_called:*",
+              "wm_on_create_called:*", "wm_on_destroy_called:*", "wm_finish_activity:*", "am_proc_died:*", "am_crash:*")[-3500:]))
     assert ok, name
 
 
