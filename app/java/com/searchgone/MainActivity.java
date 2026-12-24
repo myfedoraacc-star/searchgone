@@ -64,7 +64,7 @@ public class MainActivity extends Activity {
         });
     }
 
-    private void refresh() {
+    private void refresh() { android.util.Log.i("SG","refresh running="+BlockerService.running);
         ((TextView) findViewById(R.id.status)).setText(
                 BlockerService.running ? R.string.status_on : R.string.status_off);
         findViewById(R.id.setup).setVisibility(BlockerService.running ? View.GONE : View.VISIBLE);
@@ -77,7 +77,7 @@ public class MainActivity extends Activity {
 
     private void askLimit() {
         EditText input = (EditText) findViewById(R.id.minutes);
-        final int minutes;
+        android.util.Log.i("SG","askLimit ["+input.getText()+"]"); final int minutes;
         try {
             minutes = Integer.parseInt(input.getText().toString());
         } catch (NumberFormatException e) {

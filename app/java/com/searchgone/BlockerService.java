@@ -37,7 +37,7 @@ public class BlockerService extends AccessibilityService {
     @Override protected void onServiceConnected() {
         store = new Store(this);
         windows = (WindowManager) getSystemService(WINDOW_SERVICE);
-        running = true;
+        running = true; android.util.Log.i("SG","connected");
         lastSeen = SystemClock.elapsedRealtime();
         check();
     }
@@ -51,7 +51,7 @@ public class BlockerService extends AccessibilityService {
     @Override public void onInterrupt() {}
 
     @Override public void onDestroy() {
-        running = false;
+        running = false; android.util.Log.i("SG","destroyed");
         handler.removeCallbacks(tick);
         hidePatch();
         super.onDestroy();

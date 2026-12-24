@@ -49,6 +49,11 @@ def start(component):
     time.sleep(3)
 
 
+def trace(name):
+    adb("uiautomator", "dump", "/sdcard/ui.xml")
+    print("::notice::TRACE", name, repr(re.findall(r'(?: text| resource-id| focused)="([^"]+)"', adb("cat", "/sdcard/ui.xml")))[:1500].replace("'false', ", ""), front(), repr(adb("logcat", "-d", "-s", "SG:I")[-1500:]), flush=True)
+
+
 FAKE = "com.instagram.android/.FakeActivity"
 APP = "com.searchgone/.MainActivity"
 SERVICE = "com.searchgone/com.searchgone.BlockerService"
@@ -83,11 +88,19 @@ check(events == ["explore", "feed"], "explore opened another way is sent back to
 
 # Timer: set 1 minute, use it up, then try to get back in.
 start(APP)
-tap(bounds(id="minutes"))
+m = bounds(id="minutes")
+trace("a resumed")
+tap(m)
+time.sleep(1)
+trace("b tapped")
 adb("input", "text", "1")
+trace("c typed")
 adb("input", "keyevent", "KEYCODE_ESCAPE")
 time.sleep(1)
+trace("d escaped")
 tap(bounds(id="set_limit"))
+time.sleep(1)
+trace("e set tapped")
 tap(bounds(id="button1"))
 check(bounds("of 1 minutes"), "limit saved")
 start(FAKE)
