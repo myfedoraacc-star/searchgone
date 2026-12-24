@@ -50,8 +50,9 @@ def start(component):
 
 
 def trace(name):
-    adb("uiautomator", "dump", "/sdcard/ui.xml")
-    print("::notice::TRACE", name, repr(re.findall(r'(?: text| resource-id| focused)="([^"]+)"', adb("cat", "/sdcard/ui.xml")))[:1500].replace("'false', ", ""), front(), repr(adb("logcat", "-d", "-s", "SG:I")[-1500:]), flush=True)
+    adb("rm", "-f", "/sdcard/ui.xml")
+    r = subprocess.run(["adb", "shell", "uiautomator", "dump", "/sdcard/ui.xml"], capture_output=True, text=True)
+    print("::notice::TRACE", name, repr(r.stdout[-300:]), repr(r.stderr[-600:]), repr(re.findall(r' text="([^"]+)"', adb("cat", "/sdcard/ui.xml")))[:600], repr(adb("logcat", "-d", "-t", "60", "*:W")[-1800:]), flush=True)
 
 
 FAKE = "com.instagram.android/.FakeActivity"
@@ -88,8 +89,10 @@ check(events == ["explore", "feed"], "explore opened another way is sent back to
 
 # Timer: set 1 minute, use it up, then try to get back in.
 start(APP)
-m = bounds(id="minutes")
 trace("a resumed")
+time.sleep(3)
+trace("a2")
+raise SystemExit(1)
 tap(m)
 time.sleep(1)
 trace("b tapped")
