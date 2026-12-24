@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">SearchGone</string>
+    <string name="terms_title">Terms of Service</string>
+    <string name="terms">SearchGone blocks the Search and Explore section of the Instagram app and can lock Instagram after a daily time limit.\n\n
+1. Accessibility permission. SearchGone uses Android\'s accessibility service to see which Instagram screen is open, cover the Search button, leave Explore and close Instagram when your time is up. While Instagram is in use it also checks which app is in front, to know when you leave.\n\n
+2. Your data. SearchGone does not store or send what is on your screen. It has no internet permission. It saves only your agreement, your time limit and today\'s usage time, on this phone.\n\n
+3. The time limit is strict. Once you have used Instagram on a given day, the limit can only be lowered. When it runs out, Instagram stays closed until midnight, including messages and calls. Do not rely on Instagram for emergencies.\n\n
+4. No guarantee. Instagram changes often, and an update may stop blocking from working. SearchGone is provided as is, without warranty, and to the extent the law allows its makers are not liable for loss arising from its use.\n\n
+5. Not affiliated. SearchGone is not made, endorsed or sponsored by Instagram or Meta. You remain responsible for following Instagram\'s own terms.\n\n
+6. Stopping. You can stop using SearchGone at any time by turning off its accessibility permission or uninstalling it.</string>
+    <string name="terms_check">I have read and agree to the Terms of Service</string>
+    <string name="agree">Agree and continue</string>
+    <string name="decline">Decline</string>
+    <string name="status_on">Search and Explore blocking is ON</string>
+    <string name="status_off">Blocking is OFF</string>
+    <string name="setup">1. Tap the button below and turn on SearchGone.\n\n2. If Android says \"Restricted setting\", open App info, tap the three dots at the top, choose \"Allow restricted settings\", then try step 1 again.</string>
+    <string name="open_settings">Open accessibility settings</string>
+    <string name="app_info">Open App info</string>
+    <string name="timer_title">Daily Instagram time limit</string>
+    <string name="timer_help">When the time runs out, Instagram stays locked until midnight. After you start using Instagram each day, you can only lower the limit.</string>
+    <string name="minutes">Minutes per day (0 = no limit)</string>
+    <string name="set_limit">Set limit</string>
+    <string name="no_limit">No limit set.</string>
+    <string name="usage">Used %1$d of %2$d minutes today.</string>
+    <string name="locked">Time is up. Instagram is locked until midnight.</string>
+    <string name="bad_minutes">Enter a number from 0 to 1440.</string>
+    <string name="cannot_raise">No going back: today you can only lower the limit.</string>
+    <string name="confirm_title">Set this limit?</string>
+    <string name="confirm">After %1$d minutes, Instagram locks until midnight. Once you open Instagram today, you cannot raise or remove the limit.</string>
+    <string name="service_description">Blocks Instagram\'s Search and Explore section and locks Instagram when your daily time limit runs out. SearchGone reads which Instagram screen is open. It does not store or send screen content.</string>
+</resources>

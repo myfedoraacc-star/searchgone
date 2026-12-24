@@ -1,0 +1,30 @@
+name: Build and test
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends openjdk-21-jdk-headless aapt apksigner zipalign dalvik-exchange libandroid-23-java
+          echo "JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64" >> "$GITHUB_ENV"
+          echo "/usr/lib/jvm/java-21-openjdk-amd64/bin" >> "$GITHUB_PATH"
+      - run: |
+          javac -d /tmp/t app/java/com/searchgone/Limits.java test/LimitsTest.java
+          java -ea -cp /tmp/t com.searchgone.LimitsTest
+          ./build.sh app SearchGone-ci.apk
+          ./build.sh test/fakeinstagram fake.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SearchGone
+          path: SearchGone-ci.apk
+      - run: sudo chmod 666 /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          script: adb install SearchGone-ci.apk && adb install fake.apk && python3 test/emulator_test.py

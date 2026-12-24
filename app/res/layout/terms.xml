@@ -1,0 +1,17 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="24dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/terms_title" android:textAppearance="@android:style/TextAppearance.Material.Headline" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="16dp" android:layout_marginBottom="8dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/terms" android:textSize="16sp" />
+    </ScrollView>
+    <CheckBox android:id="@+id/check" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="48dp" android:text="@string/terms_check" />
+    <Button android:id="@+id/agree" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:enabled="false" android:text="@string/agree" />
+    <Button android:id="@+id/decline" style="@android:style/Widget.Material.Button.Borderless"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/decline" />
+</LinearLayout>
