@@ -9,17 +9,18 @@ def adb(*args):
     return subprocess.run(["adb", "shell", *args], capture_output=True, text=True, timeout=60).stdout
 
 
-def bounds(match):
-    """Centre and edges of the first view whose text or id contains match. Pauses accessibility services."""
+def bounds(text=None, id=None):
+    """Edges of the first view with this text in it, or with exactly this id. Pauses accessibility services."""
     for _ in range(10):
         adb("uiautomator", "dump", "/sdcard/ui.xml")
         dump = adb("cat", "/sdcard/ui.xml")
         if dump.startswith("<?xml"):
             for node in ET.fromstring(dump).iter("node"):
-                if match in node.get("text") or node.get("resource-id").endswith("id/" + match):
+                if text and text in node.get("text") or id and node.get("resource-id").endswith(":id/" + id):
                     return [int(n) for n in re.findall(r"\d+", node.get("bounds"))]
         time.sleep(1)
-    raise AssertionError(f"'{match}' not on screen: {dump[:3000]}")
+    shown = re.findall(r'(?: text| resource-id)="([^"]+)"', dump)
+    check(False, f"find {text or id}", shown)
 
 
 def tap(b, fx=0.5, fy=0.5):
@@ -49,14 +50,14 @@ APP = "com.searchgone/.MainActivity"
 SERVICE = "com.searchgone/com.searchgone.BlockerService"
 
 start(FAKE)
-search, link = bounds("search_tab"), bounds("deep_link")
+search, link = bounds(id="search_tab"), bounds(id="deep_link")
 
 # Terms gate: Agree does nothing until the box is ticked.
 start(APP)
-agree = bounds("agree")
+agree = bounds(id="agree")
 tap(agree)
 check(bounds("Terms of Service"), "agree is disabled until the box is ticked")
-tap(bounds("check"))
+tap(bounds(id="check"))
 tap(agree)
 check(bounds("Blocking is OFF"), "terms accepted, setup screen shown")
 
@@ -78,12 +79,12 @@ check(events == ["explore", "feed"], "explore opened another way is sent back to
 
 # Timer: set 1 minute, use it up, then try to get back in.
 start(APP)
-tap(bounds("minutes"))
+tap(bounds(id="minutes"))
 adb("input", "text", "1")
 adb("input", "keyevent", "KEYCODE_ESCAPE")
 time.sleep(1)
-tap(bounds("set_limit"))
-tap(bounds("button1"))
+tap(bounds(id="set_limit"))
+tap(bounds(id="button1"))
 check(bounds("of 1 minutes"), "limit saved")
 start(FAKE)
 time.sleep(40)
@@ -97,16 +98,16 @@ for attempt in range(3):
 # No going back: raising and removing are refused after use.
 for value in ("60", "0"):
     start(APP)
-    tap(bounds("minutes"))
+    tap(bounds(id="minutes"))
     adb("input", "keyevent", "KEYCODE_MOVE_END")
     for _ in range(4):
         adb("input", "keyevent", "KEYCODE_DEL")
     adb("input", "text", value)
     adb("input", "keyevent", "KEYCODE_ESCAPE")
     time.sleep(1)
-    tap(bounds("set_limit"))
+    tap(bounds(id="set_limit"))
     if value != "0":
-        tap(bounds("button1"))
+        tap(bounds(id="button1"))
     check(bounds("Time is up"), f"limit cannot be changed to {value}")
 start(FAKE)
 check("com.instagram.android" not in str(front()), "still locked afterwards", front())
