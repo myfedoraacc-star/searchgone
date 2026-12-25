@@ -94,7 +94,7 @@ blocker(False)
 start(APP)
 tap(bounds(id="minutes"))
 adb("input", "text", "1")
-adb("input", "keyevent", "KEYCODE_ESCAPE")
+adb("input", "keyevent", "KEYCODE_BACK")
 time.sleep(1)
 tap(bounds(id="set_limit"))
 tap(bounds(id="button1"))
@@ -118,7 +118,7 @@ for value in ("60", "0"):
     for _ in range(4):
         adb("input", "keyevent", "KEYCODE_DEL")
     adb("input", "text", value)
-    adb("input", "keyevent", "KEYCODE_ESCAPE")
+    adb("input", "keyevent", "KEYCODE_BACK")
     time.sleep(1)
     tap(bounds(id="set_limit"))
     if value != "0":
