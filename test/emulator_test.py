@@ -98,6 +98,7 @@ start(APP)
 # Timer: set 1 minute, use it up, then try to get back in.
 blocker(False)
 check(bounds("search_tab"), "screen report lists Instagram's view ids")
+adb("am", "force-stop", "com.searchgone")
 start(APP)
 tap(bounds(id="minutes"))
 adb("input", "text", "1")
