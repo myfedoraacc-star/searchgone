@@ -10,8 +10,9 @@ def adb(*args):
 
 
 def bounds(text=None, id=None):
-    """Edges of the first view with this text in it, or with exactly this id. Pauses accessibility services."""
+    """Edges of the first view with this text in it, or with exactly this id. Needs the blocker off, or the dump fails."""
     for _ in range(10):
+        adb("rm", "-f", "/sdcard/ui.xml")
         adb("uiautomator", "dump", "/sdcard/ui.xml")
         dump = adb("cat", "/sdcard/ui.xml")
         if dump.startswith("<?xml"):
@@ -49,6 +50,15 @@ def start(component):
     time.sleep(3)
 
 
+def blocker(on):
+    if on:
+        adb("settings", "put", "secure", "enabled_accessibility_services", SERVICE)
+    else:
+        adb("settings", "delete", "secure", "enabled_accessibility_services")
+    adb("settings", "put", "secure", "accessibility_enabled", "1" if on else "0")
+    time.sleep(3)
+
+
 FAKE = "com.instagram.android/.FakeActivity"
 APP = "com.searchgone/.MainActivity"
 SERVICE = "com.searchgone/com.searchgone.BlockerService"
@@ -65,9 +75,7 @@ tap(bounds(id="check"))
 tap(agree)
 check(bounds("Blocking is OFF"), "terms accepted, setup screen shown")
 
-adb("settings", "put", "secure", "enabled_accessibility_services", SERVICE)
-adb("settings", "put", "secure", "accessibility_enabled", "1")
-time.sleep(3)
+blocker(True)
 
 # Explore: the button is covered edge to edge, and other routes are undone.
 start(FAKE)
@@ -82,6 +90,7 @@ events = re.findall(r"opened (\w+)", log())
 check(events == ["explore", "feed"], "explore opened another way is sent back to feed", events)
 
 # Timer: set 1 minute, use it up, then try to get back in.
+blocker(False)
 start(APP)
 tap(bounds(id="minutes"))
 adb("input", "text", "1")
@@ -90,6 +99,7 @@ time.sleep(1)
 tap(bounds(id="set_limit"))
 tap(bounds(id="button1"))
 check(bounds("of 1 minutes"), "limit saved")
+blocker(True)
 start(FAKE)
 time.sleep(40)
 check("com.instagram.android" in str(front()), "still usable before the limit", front())
@@ -100,6 +110,7 @@ for attempt in range(3):
     check("com.instagram.android" not in str(front()), f"re-entry {attempt + 1} refused", front())
 
 # No going back: raising and removing are refused after use.
+blocker(False)
 for value in ("60", "0"):
     start(APP)
     tap(bounds(id="minutes"))
@@ -113,5 +124,6 @@ for value in ("60", "0"):
     if value != "0":
         tap(bounds(id="button1"))
     check(bounds("Time is up"), f"limit cannot be changed to {value}")
+blocker(True)
 start(FAKE)
 check("com.instagram.android" not in str(front()), "still locked afterwards", front())
