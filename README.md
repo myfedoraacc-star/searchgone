@@ -15,6 +15,10 @@ An Android app that blocks Instagram's Search and Explore section and locks Inst
 - **Daily limit:** counts time while Instagram is in front. When it runs out, Instagram closes every time you open it until midnight. After you have used Instagram that day, the limit can only be lowered.
 - **Privacy:** no internet permission. It saves only your agreement, limit and today's usage time.
 
+## If Search is not blocked
+
+Tap **Record screen IDs**, open Instagram Search, wait 3 seconds, return to SearchGone and tap **Copy report**. The report has view names and top and bottom bar labels. It stays in memory until you copy it.
+
 ## Known limits
 
 - It works from outside Instagram, using Instagram's internal view names. An Instagram update can break that.

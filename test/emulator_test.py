@@ -74,6 +74,7 @@ check(bounds("Terms of Service"), "agree is disabled until the box is ticked")
 tap(bounds(id="check"))
 tap(agree)
 check(bounds("Blocking is OFF"), "terms accepted, setup screen shown")
+record = bounds(id="record")
 
 blocker(True)
 
@@ -89,8 +90,14 @@ time.sleep(3)
 events = re.findall(r"opened (\w+)", log())
 check(events == ["explore", "feed"], "explore opened another way is sent back to feed", events)
 
+# Screen report: record, visit the fake app, come back.
+start(APP)
+tap(record)
+start(FAKE)
+start(APP)
 # Timer: set 1 minute, use it up, then try to get back in.
 blocker(False)
+check(bounds("search_tab"), "screen report lists Instagram's view ids")
 start(APP)
 tap(bounds(id="minutes"))
 adb("input", "text", "1")

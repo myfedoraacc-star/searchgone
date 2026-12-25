@@ -2,6 +2,8 @@ package com.searchgone;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.net.Uri;
@@ -27,7 +29,21 @@ public class MainActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        if (store.agreed()) refresh();
+        if (!store.agreed()) return;
+        if (ScreenReport.recording) showReport(ScreenReport.finish());
+        refresh();
+    }
+
+    private void showReport(final String report) {
+        ((TextView) findViewById(R.id.report)).setText(report);
+        findViewById(R.id.copy).setVisibility(View.VISIBLE);
+        findViewById(R.id.copy).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE))
+                        .setPrimaryClip(ClipData.newPlainText("SearchGone report", report));
+                Toast.makeText(MainActivity.this, R.string.copied, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void showTerms() {
@@ -57,6 +73,13 @@ public class MainActivity extends Activity {
             @Override public void onClick(View v) {
                 startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                         Uri.fromParts("package", getPackageName(), null)));
+            }
+        });
+        findViewById(R.id.record).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (BlockerService.running) ScreenReport.start();
+                Toast.makeText(MainActivity.this,
+                        BlockerService.running ? R.string.recording : R.string.status_off, Toast.LENGTH_LONG).show();
             }
         });
         findViewById(R.id.set_limit).setOnClickListener(new View.OnClickListener() {

@@ -63,6 +63,8 @@ public class BlockerService extends AccessibilityService {
         AccessibilityNodeInfo root = getRootInActiveWindow();
         boolean inInstagram = root != null && INSTAGRAM.contentEquals(String.valueOf(root.getPackageName()))
                 && ((PowerManager) getSystemService(POWER_SERVICE)).isInteractive();
+        if (ScreenReport.recording)
+            ScreenReport.capture(root, INSTAGRAM, getResources().getDisplayMetrics().heightPixels);
 
         if (inInstagram && store.agreed()) {
             lastSeen = now;

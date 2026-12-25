@@ -27,5 +27,9 @@
     <string name="cannot_raise">No going back: today you can only lower the limit.</string>
     <string name="confirm_title">Set this limit?</string>
     <string name="confirm">After %1$d minutes, Instagram locks until midnight. Once you open Instagram today, you cannot raise or remove the limit.</string>
+    <string name="record">Record screen IDs</string>
+    <string name="copy">Copy report</string>
+    <string name="copied">Copied. Paste it into your message.</string>
+    <string name="recording">Recording. Open Instagram, tap Search, wait 3 seconds, then come back here.</string>
     <string name="service_description">Blocks Instagram\'s Search and Explore section and locks Instagram when your daily time limit runs out. SearchGone reads which Instagram screen is open. It does not store or send screen content.</string>
 </resources>
