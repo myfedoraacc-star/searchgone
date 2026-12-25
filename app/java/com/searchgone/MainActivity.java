@@ -77,7 +77,7 @@ public class MainActivity extends Activity {
         });
         findViewById(R.id.record).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                if (BlockerService.running) ScreenReport.start();
+                if (BlockerService.running) BlockerService.record();
                 Toast.makeText(MainActivity.this,
                         BlockerService.running ? R.string.recording : R.string.status_off, Toast.LENGTH_LONG).show();
             }

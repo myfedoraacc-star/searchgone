@@ -18,6 +18,7 @@ import android.widget.Toast;
 
 public class BlockerService extends AccessibilityService {
     static boolean running;
+    private static BlockerService instance;
 
     private static final String INSTAGRAM = "com.instagram.android";
     private static final long TICK_MS = 300;
@@ -38,20 +39,29 @@ public class BlockerService extends AccessibilityService {
         store = new Store(this);
         windows = (WindowManager) getSystemService(WINDOW_SERVICE);
         running = true;
+        instance = this;
         lastSeen = SystemClock.elapsedRealtime();
         check();
     }
 
     @Override public void onAccessibilityEvent(AccessibilityEvent event) {
         if (!running) return;
+        ScreenReport.events++;
         lastSeen = SystemClock.elapsedRealtime();
         check();
     }
 
     @Override public void onInterrupt() {}
 
+    /** Recording polls on its own, so the report still works if the phone delivers no events. */
+    static void record() {
+        ScreenReport.start();
+        instance.check();
+    }
+
     @Override public void onDestroy() {
         running = false;
+        instance = null;
         handler.removeCallbacks(tick);
         hidePatch();
         super.onDestroy();
@@ -76,7 +86,7 @@ public class BlockerService extends AccessibilityService {
             hidePatch();
         }
         // The active window is briefly unknown during transitions, so keep looking for a few seconds.
-        if (now - lastSeen < KEEP_WATCHING_MS) handler.postDelayed(tick, TICK_MS);
+        if (ScreenReport.recording || now - lastSeen < KEEP_WATCHING_MS) handler.postDelayed(tick, TICK_MS);
     }
 
     private void countTime(long now) {

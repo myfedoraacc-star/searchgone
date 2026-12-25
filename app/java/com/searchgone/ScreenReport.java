@@ -1,6 +1,7 @@
 package com.searchgone;
 
 import android.graphics.Rect;
+import android.os.Build;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -12,17 +13,22 @@ final class ScreenReport {
     static boolean recording;
     private static String lastScreen = "";
     private static String lastWindow = "none";
-    private static int screens;
+    private static int screens, checks, noWindow;
+    static int events;
 
     static void start() {
         recording = true;
         lastScreen = "";
         lastWindow = "none";
-        screens = 0;
+        screens = checks = noWindow = events = 0;
     }
 
     static void capture(AccessibilityNodeInfo root, String instagram, int screenHeight) {
-        if (root == null) return;
+        checks++;
+        if (root == null) {
+            noWindow++;
+            return;
+        }
         String window = String.valueOf(root.getPackageName());
         if (!instagram.equals(window)) {
             lastWindow = window;
@@ -38,7 +44,9 @@ final class ScreenReport {
 
     static String finish() {
         recording = false;
-        return "SearchGone report\nInstagram screens seen: " + screens + "\nLast other app: " + lastWindow + "\n" + lastScreen;
+        return "SearchGone 1.2 report\nPhone: " + Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE
+                + "\nInstagram events: " + events + "\nChecks: " + checks + ", no window: " + noWindow
+                + "\nInstagram screens seen: " + screens + "\nLast other app: " + lastWindow + "\n" + lastScreen;
     }
 
     private static void walk(AccessibilityNodeInfo node, int height, Set<String> lines, int depth) {
